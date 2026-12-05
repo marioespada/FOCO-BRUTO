@@ -1,0 +1,6 @@
+{
+  "name": "FOCO BRUTO",
+  "description": "Aplicación antidistracción gamificada con sensor de movimiento para estudiar o trabajar sin tocar el móvil.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

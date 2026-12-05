@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body {
+    background-color: #0A0A0C;
+    color: #F4F4F6;
+    font-family: var(--font-sans);
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes guardian-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+}
+
+@keyframes guardian-scan {
+  0%, 100% {
+    transform: translate(0px, 0px);
+  }
+  25% {
+    transform: translate(4px, -2px);
+  }
+  50% {
+    transform: translate(0px, 2px);
+  }
+  75% {
+    transform: translate(-4px, -1px);
+  }
+}
+
+@keyframes guardian-tremble {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate(-3px, 2px) rotate(-1.5deg);
+  }
+  40% {
+    transform: translate(3px, -2px) rotate(1.5deg);
+  }
+  60% {
+    transform: translate(-2px, -2px) rotate(-1deg);
+  }
+  80% {
+    transform: translate(2px, 2px) rotate(1deg);
+  }
+}
+
+@keyframes guardian-rage {
+  0%, 100% {
+    transform: scale(1) translate(0, 0);
+  }
+  25% {
+    transform: scale(1.06) translate(-4px, 2px);
+  }
+  50% {
+    transform: scale(1.04) translate(4px, -2px);
+  }
+  75% {
+    transform: scale(1.07) translate(-3px, -3px);
+  }
+}
+
+@keyframes alarm-strobe {
+  0%, 100% {
+    background-color: rgba(239, 68, 68, 0.14);
+  }
+  50% {
+    background-color: rgba(239, 68, 68, 0.36);
+  }
+}
+
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-guardian-breathe {
+  animation: guardian-breathe 3.8s ease-in-out infinite;
+}
+
+.animate-guardian-scan {
+  animation: guardian-scan 5s ease-in-out infinite;
+}
+
+.animate-guardian-tremble {
+  animation: guardian-tremble 0.22s linear infinite;
+}
+
+.animate-guardian-rage {
+  animation: guardian-rage 0.28s ease-in-out infinite;
+}
+
+.animate-alarm-strobe {
+  animation: alarm-strobe 0.45s ease-in-out infinite;
+}
+
+.animate-radar-sweep {
+  animation: radar-sweep 8s linear infinite;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-guardian-breathe,
+  .animate-guardian-scan,
+  .animate-guardian-tremble,
+  .animate-guardian-rage,
+  .animate-alarm-strobe,
+  .animate-radar-sweep {
+    animation: none !important;
+  }
+}
